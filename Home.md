@@ -1,1 +1,1 @@
-1
+[Public API Documentation](https://github.com/serjikz123/analitics/wiki/Public-API-Documentation)
