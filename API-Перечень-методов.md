@@ -14,7 +14,6 @@
 |id| ID пользователя|
 |token|JWT токен|
 
----
 ## `GET`: /api/projects
 
 #### Responsed item
@@ -25,7 +24,7 @@
 |caption|Заголовок проекта|
 |icon|Иконка проекта|
 
----
+
 ## `GET`: /api/projects/{id}
 
 #### Query parameters
@@ -43,7 +42,7 @@
 |icon|Иконка проекта|
 |campaigns|Список кампаний проекта|
 
----
+
 ## `GET`: /api/projects/{id}/stat
 
 #### Query parameters
@@ -64,7 +63,7 @@
 |calls|Кол-во звонков за период|
 |orders|Кол-во заявок за период|
 
----
+
 ## `PUT`: /api/projects/{id}/stat
 
 Обновление информации в статистике проекта.
