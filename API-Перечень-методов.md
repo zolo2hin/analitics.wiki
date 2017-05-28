@@ -1,59 +1,4 @@
-
-## Стандарты запросов
-
-### Примеры запросов основных действий
-
-* `GET`: /units - получить список элементов раздела `units`
-* `POST`: /units - добавить элемент в раздел `units`
-* `GET`: /units/1 - получить информацию элемента с `id=1` раздела `units`
-* `POST` `PUT`: /units/1 - обновить информацию элемента с `id=1` раздела `units`
-* `DELETE`: /units/1 - удалить элемент с `id=1` из раздела `units`
-
-### URL и Request body
-
-В GET запросах доступна передача параметров только в URL в виде Query String, в то время, как в других запросах  
-
-### Пример успешного ответа
-1. Для одного объекта
-```
-{
-    data: {
-        id: 1,
-        caption: 'First item'
-    }
-}
-```
-
-2. Для группы объектов
-```
-{
-    data: [
-        {
-            id: 1,
-            caption: 'First item'
-        }, {
-            id: 2,
-            caption: 'Second item'
-        }
-    ]
-}
-```
-
-### Пример ошибки
-```
-{
-    errors: [
-        {
-            message: 'Invalid token'
-        }
-    ]
-}
-```
-
-
-## Доступные запросы
-
-### `POST`: /api/users/auth
+## `POST`: /api/users/auth
 
 #### Request body
 
@@ -70,7 +15,7 @@
 |token|JWT токен|
 
 ---
-### `GET`: /api/projects
+## `GET`: /api/projects
 
 #### Responsed item
 
@@ -81,7 +26,7 @@
 |icon|Иконка проекта|
 
 ---
-### `GET`: /api/projects/{id}
+## `GET`: /api/projects/{id}
 
 #### Query parameters
 
@@ -99,7 +44,7 @@
 |campaigns|Список кампаний проекта|
 
 ---
-### `GET`: /api/projects/{id}/stat
+## `GET`: /api/projects/{id}/stat
 
 #### Query parameters
 
@@ -120,7 +65,7 @@
 |orders|Кол-во заявок за период|
 
 ---
-### `PUT`: /api/projects/{id}/stat
+## `PUT`: /api/projects/{id}/stat
 
 Обновление информации в статистике проекта.
 
