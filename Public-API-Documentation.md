@@ -13,6 +13,10 @@
 * `POST` `PUT`: /units/1 - обновить информацию элемента с `id=1` раздела `units`
 * `DELETE`: /units/1 - удалить элемент с `id=1` из раздела `units`
 
+### URL и Request body
+
+В GET запросах доступна передача параметров только в URL в виде Query String, в то время, как в других запросах  
+
 ### Пример успешного ответа
 1. Для одного объекта
 ```
@@ -51,123 +55,89 @@
 ```
 
 
-
 ## Доступные запросы
 
 ### `POST`: /api/users/auth
 
+#### Request body
 
+| Parameter | Description |
+|-|-|
+|identification*|Логин или email|
+|password*|string|
 
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id| ID пользователя|
+|token|JWT токен|
+
+---
 ### `GET`: /api/projects
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id|ID проекта|
+|caption|Заголовок проекта|
+|icon|Иконка проекта|
+
+---
 ### `GET`: /api/projects/{id}
+
+#### Query parameters
+
+| Parameter | Description |
+|-|-|
+|id*|ID проекта|
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id|ID проекта|
+|caption|Заголовок проекта|
+|icon|Иконка проекта|
+|campaigns|Список кампаний проекта|
+
+---
 ### `GET`: /api/projects/{id}/stat
+
+#### Query parameters
+
+| Parameter | Description |
+|-|-|
+|id*|ID проекта|
+|from*|Дата начала периода в формате 'YYYY-mm-dd'|
+|to|Дата окончания периода (опционально для периода больше 1 дня)|
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|amount|Потраченная сумма(руб.)|
+|views|Кол-во просмотров рекламных объявлений за период|
+|clicks|Кол-во кликов по рекламе за период|
+|calls|Кол-во звонков за период|
+|orders|Кол-во заявок за период|
+
+---
 ### `PUT`: /api/projects/{id}/stat
 
-API
-Авторизация по JWT:
-Request: /api/auth
-Login
-Password
-Remember
-Success:
-Role — admin/moderator (может еще кто)
-Name — login
-Token
- 
-Список проектов:
-Request: /api/projectlist
-Token
-Success:
-Array
-ID
-Alias — название проекта латиницей
-Name — название проекта
-Icon — Заданное изображение(ссылка на favicon например)
- 
-Проект:
-Получение дневной статистики
-Request: /api/project/{id}/daystat
-Token
-Id — id проекта
-Date — дата за которую нужна статистика
-Success:
-totalCost — всего потрачено(в рублях)
-totalViews — всего просмотров рекламных объявлений
-totalClicks — Всего кликов по рекламе
-totalCalls — Всего звонков
-totalLeads — Всего заявок
- 
-Пример ответа:
- 
-{
-   totalCost: 14957932,
-   totalViews: 1495793,
-   totalClicks: 149579,
-   totalOrders: 14958,
-   totalLeads: 150
-}
- 
- 
-Получение месячной статистики
-Request: /api/project/{id}/stat
-Token
-Id — id проекта
-DateStart — Дата начала периода
-DateEnd — дата конца периода
-Success:
-totalCost — всего потрачено(в рублях)
-totalViews — всего просмотров рекламных объявлений
-totalClicks — Всего кликов по рекламе
-totalCalls — Всего звонков
-totalLeads — Всего заявок
- 
-Пример ответа:
- 
-{
-    totalCost: 14957932,
-    totalViews: 1495793,
-    totalClicks: 149579,
-    totalOrders: 14958,
-    totalLeads: 150
-}
- 
-Отправка данных по проекту
-Обновление данных для дня и месяца, можно редактировать только “totalOrders” и “totalLeads”
-Request: /api/project/{id}/setstat
-Token
-Id
-Date
-Data
-Success:
- 
-Получение статистики по часам
-Пример ответа:
-{
-  labels: ["00:00", "01:00", "02:00", "03:00", "04:00", "05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00"],
-  values: [
-    {
-      id: 12,
-      name: "РСЯ 2015",
-      data: [357, 268, 0, 0, 0, 0, 0, 0, 190, 688, 1000, 1275, 2034, 0, 1101, 765, 1278, 0, 0, 0, 0, 0]
-    },
-    {
-      id: 10,
-      name: "dveri-2000.ru Города 2.0",
-      data: [0, 132, 0, 0, 0, 0, 0, 0, 101, 783, 498, 1763, 0, 771, 2892, 1904, 1102, 0, 0, 0, 0, 0]
-    }
-  ]
-}
- 
-Получение эффективности кампаний
-Пример ответа:
-{
-  headers: ["Имя кампании", "Показов", "Кликов", "Заявок"],
-  values: [
-    ["РСЯ 2015", 3985, 34, 4],
-    ["dveri-2000.ru Города 2.0", 65021, 68, 10],
-    ["dveri-2000.ru релакс", 7693, 12, 1]
-  ]
-}
- 
-Аналитика и прогнозы
-Нужно разработать алгоритм, который основываясь на данных за прошедшие годы будет прогнозировать бюджет на каждую кампанию в директе на указанную дату, исходя ее эффективности, дня недели, праздника, времени года (сезонность), и возможно строить корреляцию с погодой.
+Обновление информации в статистике проекта.
+
+#### Query parameters
+
+| Parameter | Description |
+|-|-|
+|id*|ID проекта|
+|from*|Дата начала периода|
+|to|Дата окончания периода(опционально для периода больше 1 дня)|
+
+#### Request body
+
+| Parameter | Description |
+|-|-|
+|orders|Количество заказов за период|
