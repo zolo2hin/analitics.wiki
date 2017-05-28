@@ -1,11 +1,17 @@
 ## `POST`: /api/users/auth
 
+Аутентификация пользователя.
+
 #### Request body
 
 | Parameter | Description |
 |-|-|
 |identification*|Логин или email|
 |password*|string|
+
+#### Response
+
+Объект, содержащий JWT токен, который должен использоваться в каждом запросе к серверу (в качестве http-заголовка `user_token`).
 
 #### Responsed item
 
@@ -15,6 +21,12 @@
 |token|JWT токен|
 
 ## `GET`: /api/projects
+
+Получение существующих проектов.
+
+#### Response 
+
+Список проектов.
 
 #### Responsed item
 
@@ -27,11 +39,17 @@
 
 ## `GET`: /api/projects/{id}
 
+Получение детальной информации о проекте.
+
 #### Query parameters
 
 | Parameter | Description |
 |-|-|
 |id*|ID проекта|
+
+#### Response
+
+Объект с информацией о проекте.
 
 #### Responsed item
 
@@ -45,6 +63,8 @@
 
 ## `GET`: /api/projects/{id}/stat
 
+Получение статистики о проекте
+
 #### Query parameters
 
 | Parameter | Description |
@@ -52,6 +72,10 @@
 |id*|ID проекта|
 |from*|Дата начала периода в формате 'YYYY-mm-dd'|
 |to|Дата окончания периода (опционально для периода больше 1 дня)|
+
+#### Response
+
+Объект с информацией о статистике за указанный период.
 
 #### Responsed item
 
@@ -81,3 +105,7 @@
 | Parameter | Description |
 |-|-|
 |orders|Количество заказов за период|
+
+#### Response
+
+Null
