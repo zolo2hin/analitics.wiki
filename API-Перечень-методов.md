@@ -6,8 +6,8 @@
 
 | Parameter | Description |
 |-|-|
-|identification*|Логин или email|
-|password*|string|
+|username*|Логин пользователя|
+|password*|Пароль пользователя|
 
 #### Response
 
