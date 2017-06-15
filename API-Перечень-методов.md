@@ -58,7 +58,120 @@
 |id|ID проекта|
 |caption|Заголовок проекта|
 |icon|Иконка проекта|
-|campaigns|Список кампаний проекта|
+
+
+## `GET`: /api/sites
+
+Получение списка существующих сайтов.
+
+#### Response 
+
+Список сайтов.
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id|ID сайта|
+|domain| Доменное имя сайта|
+
+
+
+## `GET`: /api/sites/{id}
+
+Получение детальной информации о сайте.
+
+#### Query parameters
+
+| Parameter | Description |
+|-|-|
+|id*|ID сайта|
+
+#### Response
+
+Объект с информацией о сайте.
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id|ID сайта|
+|domain|Доменное имя сайта|
+
+
+
+## `GET`: /api/campaigns
+
+Получение списка кампаний для сайтов.
+
+#### Response 
+
+Список кампаний.
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id|ID кампании|
+|caption|Заголовок кампании|
+
+
+
+## `GET`: /api/campaigns/{id}
+
+Получение детальной информации о кампании.
+
+#### Query parameters
+
+| Parameter | Description |
+|-|-|
+|id*|ID кампании|
+
+#### Response
+
+Объект с информацией о сайте.
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id|ID кампании|
+|caption|Заголовок кампании|
+|site_id|ID сайта, которому принадлежит кампания|
+|type|Тип кампании|
+|num|Номер кампании в системе статистики|
+
+
+## `GET`: /api/campaigns/{id}/statistics/summary
+????? TODO
+Получение информации  отдельной кампании.
+
+#### Query parameters
+
+| Parameter | Description |
+|-|-|
+|id*|ID кампании|
+
+#### Response
+
+Объект с информацией о сайте.
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id|ID кампании|
+|caption|Заголовок кампании|
+|site_id|ID сайта, которому принадлежит кампания|
+|type|Тип кампании|
+|num|Номер кампании в системе статистики|
+
+
+
+
+
+
+
 
 
 ## `GET`: /api/projects/{id}/stat
