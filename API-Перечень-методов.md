@@ -8,6 +8,7 @@
 * [GET: /api/sites/{id}/campaigns](#get-apisitesidcampaigns) 
 * [GET: /api/sites/{id}/statistics/summary](#get-apisitesidstatisticssummary)
 * [GET: /api/sites/{id}/statistics/details](#get-apisitesidstatisticsdetails) 
+* [PUT: /api/sites/{id}/statistics](#put-apisitesidstatistics) 
 #### Campaigns:
 * [GET: /api/campaigns](#get-apicampaigns)
 * [GET: /api/campaigns/{id}](#get-apicampaignsid)
@@ -196,6 +197,28 @@
 |statistics[clicks]|Кол-во кликов по рекламе за период|
 
 
+## `PUT`: /api/sites/{id}/statistics
+
+Обновление информации о заказах на сайте.
+
+#### Query parameters
+
+| Parameter | Description |
+|-|-|
+|id*|ID сайта|
+|date*|Дата для обновления информации|
+
+#### Request body
+
+| Parameter | Description |
+|-|-|
+|calls|Количество звонков за день|
+|mails|Количество писем за день|
+|orders|Количество заказов за день|
+
+#### Response
+
+Null
 
 ## `GET`: /api/campaigns
 
