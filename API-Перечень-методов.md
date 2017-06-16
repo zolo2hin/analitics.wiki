@@ -14,6 +14,7 @@
 * [GET: /api/campaigns/{id}/statistics/summary](#get-apicampaignsidstatisticssummary)
 * [GET: /api/campaigns/{id}/statistics/details](#get-apicampaignsidstatisticsdetails)
 
+---
 
 ## `POST`: /api/users/auth
 
