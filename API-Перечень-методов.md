@@ -1,3 +1,20 @@
+#### Projects:
+* [GET: /api/projects](#get-apiprojects) 
+* [GET: /api/projects/{id}](#get-apiprojectsid) 
+* [GET: /api/projects/{id}/sites](#get-apiprojectsidsites) 
+#### Sites:
+* [GET: /api/sites](#get-apisites)
+* [GET: /api/sites/{id}](#get-apisitesid) 
+* [GET: /api/sites/{id}/campaigns](#get-apisitesidcampaigns) 
+* [GET: /api/sites/{id}/statistics/summary](#get-apisitesidstatisticssummary)
+* [GET: /api/sites/{id}/statistics/details](#get-apisitesidstatisticsdetails) 
+#### Campaigns:
+* [GET: /api/campaigns](#get-apicampaigns)
+* [GET: /api/campaigns/{id}](#get-apicampaignsid)
+* [GET: /api/campaigns/{id}/statistics/summary](#get-apicampaignsidstatisticssummary)
+* [GET: /api/campaigns/{id}/statistics/details](#get-apicampaignsidstatisticsdetails)
+
+
 ## `POST`: /api/users/auth
 
 Аутентификация пользователя.
@@ -113,6 +130,20 @@
 |id|ID сайта|
 |domain|Доменное имя сайта|
 
+## `GET`: /api/sites/{id}/campaigns
+
+Получение списка кампаний отдельного сайта.
+
+#### Response 
+
+Список кампаний сайта.
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id|ID кампании|
+|caption|Заголовок кампании|
 
 ## `GET`: /api/sites/{id}/statistics/summary
 
