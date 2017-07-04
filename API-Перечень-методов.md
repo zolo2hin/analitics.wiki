@@ -2,6 +2,7 @@
 * [GET: /api/projects](#get-apiprojects) 
 * [GET: /api/projects/{id}](#get-apiprojectsid) 
 * [GET: /api/projects/{id}/sites](#get-apiprojectsidsites) 
+* [GET: /api/projects/{id}/statistics/summary](#get-apiprojectsidstatisticssummary)
 #### Sites:
 * [GET: /api/sites](#get-apisites)
 * [GET: /api/sites/{id}](#get-apisitesid) 
