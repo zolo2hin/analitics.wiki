@@ -3,6 +3,7 @@
 * [GET: /api/projects/{id}](#get-apiprojectsid) 
 * [GET: /api/projects/{id}/sites](#get-apiprojectsidsites) 
 * [GET: /api/projects/{id}/statistics/summary](#get-apiprojectsidstatisticssummary)
+* [GET: /api/projects/{id}/statistics/details](#get-apiprojectsidstatisticsdetails)
 #### Sites:
 * [GET: /api/sites](#get-apisites)
 * [GET: /api/sites/{id}](#get-apisitesid) 
@@ -96,19 +97,19 @@
 
 ## `GET`: /api/projects/{id}/statistics/summary
 
-Получение суммы всех статистик по всем сайтам проекта за указанный период.
+Получение суммы всех статистик по всем кампаниям проекта за указанный период.
 
 #### Query parameters
 
 | Parameter | Description |
 |-|-|
-|id*|ID сайта|
+|id*|ID проекта|
 |from*|Дата начала периода в формате 'YYYY-mm-dd'|
 |to|Дата окончания периода (опционально для периода больше 1 дня)|
 
 #### Response
 
-Объект с суммой статистик по сайтам проекта.
+Объект с суммой статистик по кампаниям проекта.
 
 #### Responsed item
 
@@ -117,6 +118,32 @@
 |cost|Потраченная сумма(руб.)|
 |views|Кол-во просмотров рекламных объявлений за период|
 |clicks|Кол-во кликов по рекламе за период|
+
+
+## `GET`: /api/projects/{id}/statistics/details
+
+Получение почасовой статистики по всем кампаниям проекта за указанный период.
+
+#### Query parameters
+
+| Parameter | Description |
+|-|-|
+|id*|ID проекта|
+|from*|Дата начала периода в формате 'YYYY-mm-dd'|
+|to|Дата окончания периода (опционально для периода больше 1 дня)|
+
+#### Response
+
+Массив объектов с суммой статистик по кампаниям проекта.
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|time|Время, за которое предоставляется стастистика (UTC)|
+|statistics[cost]|Потраченная сумма(руб.)|
+|statistics[views]|Кол-во просмотров рекламных объявлений за период|
+|statistics[clicks]|Кол-во кликов по рекламе за период|
 
 
 ## `GET`: /api/sites
