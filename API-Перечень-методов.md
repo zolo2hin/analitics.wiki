@@ -13,7 +13,9 @@
 * [PUT: /api/sites/{id}/statistics](#put-apisitesidstatistics) 
 #### Campaigns:
 * [GET: /api/campaigns](#get-apicampaigns)
+* [POST: /api/campaigns](#post-apicampaigns)
 * [GET: /api/campaigns/{id}](#get-apicampaignsid)
+* [DELETE: /api/campaigns/{id}](#delete-apicampaignsid)
 * [GET: /api/campaigns/{id}/statistics/summary](#get-apicampaignsidstatisticssummary)
 * [GET: /api/campaigns/{id}/statistics/details](#get-apicampaignsidstatisticsdetails)
 
@@ -288,6 +290,19 @@ Null
 |caption|Заголовок кампании|
 
 
+## `POST`: /api/campaigns/
+
+Добавление новой кампании.
+
+#### Request body
+
+| Parameter | Description |
+|-|-|
+|site_id|ID сайта, к которому относится кампания|
+|caption|Название кампании|
+|type|Тип кампании (direct,adwords) |
+|key|Идентификатор кампании в соответствующей типу системе|
+
 
 ## `GET`: /api/campaigns/{id}
 
@@ -313,6 +328,9 @@ Null
 |type|Тип кампании|
 |num|Номер кампании в системе статистики|
 
+## `DELETE`: /api/campaigns/{id}
+
+Удаление кампании
 
 ## `GET`: /api/campaigns/{id}/statistics/summary
 
@@ -364,68 +382,3 @@ Null
 |statistics[cost]|Потраченная сумма(руб.)|
 |statistics[views]|Кол-во просмотров рекламных объявлений за период|
 |statistics[clicks]|Кол-во кликов по рекламе за период|
-
-
----
-
----
-
----
-
-дальше еще не заполнил
-
-
-
-
-
-
-
-
-## `GET`: /api/projects/{id}/stat
-
-Получение статистики о проекте
-
-#### Query parameters
-
-| Parameter | Description |
-|-|-|
-|id*|ID проекта|
-|from*|Дата начала периода в формате 'YYYY-mm-dd'|
-|to|Дата окончания периода (опционально для периода больше 1 дня)|
-
-#### Response
-
-Объект с информацией о статистике за указанный период.
-
-#### Responsed item
-
-| Parameter | Description |
-|-|-|
-|amount|Потраченная сумма(руб.)|
-|views|Кол-во просмотров рекламных объявлений за период|
-|clicks|Кол-во кликов по рекламе за период|
-|orders|Кол-во обращений за период|
-|leads|Кол-во заявок за период|
-
-
-## `PUT`: /api/projects/{id}/stat
-
-Обновление информации в статистике проекта.
-
-#### Query parameters
-
-| Parameter | Description |
-|-|-|
-|id*|ID проекта|
-|from*|Дата начала периода|
-|to|Дата окончания периода(опционально для периода больше 1 дня)|
-
-#### Request body
-
-| Parameter | Description |
-|-|-|
-|orders|Количество заказов за период|
-
-#### Response
-
-Null
