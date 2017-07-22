@@ -95,7 +95,6 @@
 | Parameter | Description |
 |-|-|
 |id|ID сайта|
-|project_id|ID проекта, которому принадлежит сайт|
 |caption|Доменное имя сайта|
 
 ## `GET`: /api/projects/{id}/statistics/summary
@@ -167,6 +166,7 @@
 | Parameter | Description |
 |-|-|
 |id|ID сайта|
+|project_id|ID проекта, которому принадлежит сайт|
 |domain| Доменное имя сайта|
 
 
@@ -190,6 +190,7 @@
 | Parameter | Description |
 |-|-|
 |id|ID сайта|
+|project_id|ID проекта, которому принадлежит сайт|
 |domain|Доменное имя сайта|
 
 ## `GET`: /api/sites/{id}/campaigns
@@ -230,7 +231,9 @@
 |cost|Потраченная сумма(руб.)|
 |views|Кол-во просмотров рекламных объявлений за период|
 |clicks|Кол-во кликов по рекламе за период|
-|clicks|Кол-во кликов по рекламе за период|
+|emails|Кол-во писем с сайта за период|
+|calls|Кол-во звонков с сайта за период|
+|orders|Кол-во заказов с сайта за период|
 
 
 ## `GET`: /api/sites/{id}/statistics/details
@@ -257,30 +260,10 @@
 |statistics[cost]|Потраченная сумма(руб.)|
 |statistics[views]|Кол-во просмотров рекламных объявлений за период|
 |statistics[clicks]|Кол-во кликов по рекламе за период|
+|statistics[emails]|Кол-во писем с сайта за период|
+|statistics[calls]|Кол-во звонков с сайта за период|
+|statistics[orders]|Кол-во заказов с сайта за период|
 
-
-## `PUT`: /api/sites/{id}/statistics
-
-Обновление информации о заказах на сайте.
-
-#### Query parameters
-
-| Parameter | Description |
-|-|-|
-|id*|ID сайта|
-|date*|Дата для обновления информации|
-
-#### Request body
-
-| Parameter | Description |
-|-|-|
-|calls|Количество звонков за день|
-|mails|Количество писем за день|
-|orders|Количество заказов за день|
-
-#### Response
-
-Null
 
 ## `GET`: /api/campaigns
 
