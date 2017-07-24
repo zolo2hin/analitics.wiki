@@ -10,6 +10,7 @@
 * [GET: /api/sites/{id}](#get-apisitesid) 
 * [DELETE: /api/sites/{id}](#delete-apisitesid)
 * [GET: /api/sites/{id}/campaigns](#get-apisitesidcampaigns) 
+* [POST: /api/sites/{id}/orders](#post-apisitesidsorders)
 * [GET: /api/sites/{id}/statistics/summary](#get-apisitesidstatisticssummary)
 * [GET: /api/sites/{id}/statistics/details](#get-apisitesidstatisticsdetails)
 #### Campaigns:
@@ -181,6 +182,14 @@
 |project_id|ID проекта, к которому относится сайт|
 |domain|Доменное имя сайта|
 
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id|ID созданного сайта|
+
+
+
 
 ## `GET`: /api/sites/{id}
 
@@ -222,6 +231,33 @@
 |-|-|
 |id|ID кампании|
 |caption|Заголовок кампании|
+
+## `POST`: /api/sites/{id}/orders
+
+Добавление нового нового заказа(ов) к сайту.
+
+#### Query parameters
+
+| Parameter | Description |
+|-|-|
+|id*|ID сайта|
+
+#### Request body
+
+| Parameter | Description |
+|-|-|
+|count|Количество заказов (опционально; позволяет создать заказ с количеством более 1) |
+|comment|Комментарий к заказу (опционально)|
+|time|Время заказа в формате `Y-m-d H:i:s` (опционально; по умолчанию будет установлено текущее время)|
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id|ID добавленного заказа|
+
+
+
 
 ## `GET`: /api/sites/{id}/statistics/summary
 
@@ -309,6 +345,14 @@
 |caption|Название кампании|
 |type|Тип кампании (direct,adwords) |
 |key|Идентификатор кампании в соответствующей типу системе|
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id|ID созданной кампании|
+
+
 
 
 ## `GET`: /api/campaigns/{id}
