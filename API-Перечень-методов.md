@@ -6,11 +6,12 @@
 * [GET: /api/projects/{id}/statistics/details](#get-apiprojectsidstatisticsdetails)
 #### Sites:
 * [GET: /api/sites](#get-apisites)
+* [POST: /api/sites](#post-apisites)
 * [GET: /api/sites/{id}](#get-apisitesid) 
+* [DELETE: /api/sites/{id}](#delete-apisitesid)
 * [GET: /api/sites/{id}/campaigns](#get-apisitesidcampaigns) 
 * [GET: /api/sites/{id}/statistics/summary](#get-apisitesidstatisticssummary)
-* [GET: /api/sites/{id}/statistics/details](#get-apisitesidstatisticsdetails) 
-* [PUT: /api/sites/{id}/statistics](#put-apisitesidstatistics) 
+* [GET: /api/sites/{id}/statistics/details](#get-apisitesidstatisticsdetails)
 #### Campaigns:
 * [GET: /api/campaigns](#get-apicampaigns)
 * [POST: /api/campaigns](#post-apicampaigns)
@@ -169,6 +170,16 @@
 |project_id|ID проекта, которому принадлежит сайт|
 |domain| Доменное имя сайта|
 
+## `POST`: /api/sites/
+
+Добавление нового сайта.
+
+#### Request body
+
+| Parameter | Description |
+|-|-|
+|project_id|ID проекта, к которому относится сайт|
+|domain|Доменное имя сайта|
 
 
 ## `GET`: /api/sites/{id}
@@ -192,6 +203,10 @@
 |id|ID сайта|
 |project_id|ID проекта, которому принадлежит сайт|
 |domain|Доменное имя сайта|
+
+## `DELETE`: /api/sites/{id}
+
+Удаление сайта
 
 ## `GET`: /api/sites/{id}/campaigns
 
