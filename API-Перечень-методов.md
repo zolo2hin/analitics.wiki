@@ -10,7 +10,8 @@
 * [GET: /api/sites/{id}](#get-apisitesid) 
 * [DELETE: /api/sites/{id}](#delete-apisitesid)
 * [GET: /api/sites/{id}/campaigns](#get-apisitesidcampaigns) 
-* [POST: /api/sites/{id}/orders](#post-apisitesidsorders)
+* [POST: /api/sites/{id}/orders](#post-apisitesidorders)
+* [POST: /api/sites/{id}/costs](#post-apisitesidcosts)
 * [GET: /api/sites/{id}/statistics/summary](#get-apisitesidstatisticssummary)
 * [GET: /api/sites/{id}/statistics/details](#get-apisitesidstatisticsdetails)
 #### Campaigns:
@@ -232,9 +233,12 @@
 |id|ID кампании|
 |caption|Заголовок кампании|
 
+
+
+
 ## `POST`: /api/sites/{id}/orders
 
-Добавление нового нового заказа(ов) к сайту.
+Добавление нового заказа(ов) к сайту.
 
 #### Query parameters
 
@@ -257,6 +261,30 @@
 |id|ID добавленного заказа|
 
 
+
+## `POST`: /api/sites/{id}/costs
+
+Добавление новой записи о произвольном расходе по сайту.
+
+#### Query parameters
+
+| Parameter | Description |
+|-|-|
+|id*|ID сайта|
+
+#### Request body
+
+| Parameter | Description |
+|-|-|
+|cost|Сумма расхода |
+|comment|Комментарий к записи|
+|time|Время расхода в формате `Y-m-d H:i:s` (опционально; по умолчанию будет установлено текущее время)|
+
+#### Responsed item
+
+| Parameter | Description |
+|-|-|
+|id|ID добавленной записи о расходе|
 
 
 ## `GET`: /api/sites/{id}/statistics/summary
