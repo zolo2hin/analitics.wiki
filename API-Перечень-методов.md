@@ -14,6 +14,7 @@
 * [POST: /api/sites/{id}/costs](#post-apisitesidcosts)
 * [GET: /api/sites/{id}/statistics/summary](#get-apisitesidstatisticssummary)
 * [GET: /api/sites/{id}/statistics/details](#get-apisitesidstatisticsdetails)
+* [PUT: /api/sites/{id}/statistics](#put-apisitesidstatistics)
 #### Campaigns:
 * [GET: /api/campaigns](#get-apicampaigns)
 * [POST: /api/campaigns](#post-apicampaigns)
@@ -342,6 +343,30 @@
 |statistics[emails]|Кол-во писем с сайта за период|
 |statistics[calls]|Кол-во звонков с сайта за период|
 |statistics[orders]|Кол-во заказов с сайта за период|
+
+
+
+## `PUT`: /api/sites/{id}/statistics
+
+Редактирование информации о статистике сайта за указанный день.
+
+#### Query parameters
+
+| Parameter | Description |
+|-|-|
+|id*|ID сайта|
+|date*|Дата для изменения статистики |
+
+#### Request body
+
+| Parameter | Description |
+|-|-|
+|orders|Количество заказов за указанный в date день |
+
+#### Responsed item
+
+
+
 
 
 ## `GET`: /api/campaigns
